@@ -1,0 +1,327 @@
+/* =======================================================
+   DULCE SENTIMIENTO — BASE CSS
+   Autor: Yidda Condori Lozano
+   Estructura:
+   01) Variables & Reset
+   02) Tipografía & Base
+   03) Utilidades & Layout
+   04) Navbar / Toolbar
+   05) Home (Hero principal)
+   06) Sección: Diferentes bonbones (split)
+   07) Grid de productos / emociones
+   08) Sección: Endulzamos tus Momentos (CTA transición)
+   09) Sección: ¿Qué nos diferencia?
+   10) Sección: Opiniones / Testimonio
+   11) Newsletter + Footer
+   12) Pequeñas utilidades
+   ------------------------------------------
+   99) Responsive (al final)
+   ======================================================= */
+
+
+/* =======================================================
+   01) VARIABLES & RESET
+   ======================================================= */
+:root{
+  /* Paleta chocolate–pastel */
+  --choco-900:#3b2414;
+  --choco-800:#4b2b11;
+  --choco-700:#5b3b20;
+  --choco-600:#7b522a;
+
+  --cream-000:#fffdf9;
+  --cream-100:#f7eee4;
+  --cream-200:#f0e5d9;
+
+  --ink-900:#2a2a2a;
+  --ink-700:#4a3a2d;
+  --ink-500:#7a6e66;
+
+  --amber-400:#ffd88a;
+  --amber-600:#f0b444;
+
+  --brand-pastel-rose:#f7b9d5;
+  --brand-pastel-blue:#bce0ff;
+  --brand-pastel-green:#e8f7d6;
+
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --shadow-1: 0 8px 20px rgba(0,0,0,.08);
+  --shadow-2: 0 14px 40px rgba(0,0,0,.15);
+
+  --container: 1100px;
+  --section-y: 4rem;
+}
+
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; }
+img{ max-width:100%; display:block; }
+a{ color: inherit; }
+
+/* =======================================================
+   02) TIPOGRAFÍA & BASE
+   ======================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Clicker+Script&display=swap');
+
+body{
+  font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--ink-900);
+  background: var(--cream-000);
+  line-height: 1.5;
+}
+
+h1,h2,h3{ margin:0 0 .5rem; line-height:1.2; }
+.section-title{ font-size: clamp(1.6rem, 3vw, 2.2rem); text-align:center; color: var(--choco-700); }
+.section-text{ color: var(--ink-500); max-width: 820px; margin: 0 auto 1.25rem; }
+.section-text.center{ text-align: center; }
+
+.btn{
+  appearance: none; border: 0; cursor: pointer; text-decoration: none;
+  padding: .8rem 1.1rem; border-radius: 999px; font-weight: 800;
+  box-shadow: var(--shadow-1); transition: transform .06s ease, filter .15s ease;
+  background:#fff; color: var(--ink-900); border:1px solid #eee;
+}
+.btn:active{ transform: translateY(1px); }
+.btn-amber{ background: linear-gradient(180deg, var(--amber-400), var(--amber-600)); color: #2b1a12; border:0; }
+.btn-ghost{ background:#fff; border:1px solid #eee; }
+.btn-sm{ padding:.55rem .9rem; font-weight:800; }
+
+/* =======================================================
+   03) UTILIDADES & LAYOUT
+   ======================================================= */
+.section{ padding: var(--section-y) 1rem; }
+.container{ max-width: var(--container); margin: 0 auto; }
+.font-script{ font-family: "Clicker Script", cursive; }
+.hidden{ display:none !important; }
+
+/* =======================================================
+   04) NAVBAR / TOOLBAR
+   (menú centrado, marca izq., logo der.)
+   ======================================================= */
+.topbar{
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f1f1f1;
+}
+.nav{
+  max-width: var(--container); margin: 0 auto; padding: .75rem 1rem;
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; align-items: center;
+}
+.brand-left{
+  justify-self: start; display:inline-flex; align-items:center; gap:.5rem;
+  text-decoration:none; color: var(--ink-900); font-weight:800;
+}
+.brand-left .brand-icon{ filter:saturate(.9); }
+.brand-left .brand-text{ letter-spacing:.3px; }
+
+.menu{ justify-self:center; display:flex; gap:1rem; list-style:none; margin:0; padding:0; }
+.menu a{ text-decoration:none; color: var(--ink-700); font-weight:700; padding:.35rem .6rem; border-radius:.5rem; }
+.menu a:hover{ background:#fff; box-shadow: var(--shadow-1); }
+
+.logo-right{ justify-self:end; text-decoration:none; color: var(--ink-900); font-weight:800; }
+.logo-right .logo-main{ padding:.35rem .65rem; border-radius:999px; background: linear-gradient(90deg, var(--brand-pastel-rose), var(--brand-pastel-blue)); box-shadow: var(--shadow-1); }
+
+.nav-toggle{ display:none; background:#fff; border:1px solid #eee; padding:.4rem .6rem; border-radius:.5rem; grid-column:3; justify-self:end; }
+
+/* =======================================================
+   05) HOME (HERO PRINCIPAL)
+   (fondo chocolate, título Clicker Script, botón mostaza)
+   ======================================================= */
+.hero.hero--home{
+  position: relative; min-height: 88vh;
+  display:grid; place-items:center; color:#fff;
+  padding: 4.5rem 1rem 3rem;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55)),
+    url("../assets/img/home-choco-bg.jpg") center/cover no-repeat;
+}
+.hero--home .home-brand{
+  position:absolute; top:1.25rem; left:min(2rem,4vw);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  color:#f9f3ef; text-shadow:0 2px 14px rgba(0,0,0,.45);
+}
+.hero--home .home-kicker{ color:#f1e7e2; margin:0 0 .75rem; text-align:left; }
+.hero--home .display-script{ font-family:"Clicker Script",cursive; font-size: clamp(2.4rem, 7vw, 5rem); line-height:1.05; text-align:left; margin:0 0 .75rem; text-shadow:0 4px 24px rgba(0,0,0,.55); }
+.hero--home .hero-subtitle--home{ max-width:720px; color:#f2e8e3; margin-bottom:1.25rem; text-align:left; }
+.hero--home .hero-wrap{ width:min(var(--container), 92vw); margin:0 auto; }
+.btn-amber:hover{ filter:brightness(1.04); }
+
+/* =======================================================
+   06) SECCIÓN: DIFERENTES BONBONES (SPLIT)
+   ======================================================= */
+.split .split-grid{
+  display:grid; grid-template-columns: 1.2fr .8fr; gap: 1.5rem; align-items:center;
+}
+.split .split-text .section-title{ text-align:left; }
+.split .split-media{ display:flex; justify-content:center; }
+.circle-media{
+  width: min(420px, 80vw); aspect-ratio: 1/1;
+  border-radius: 50%; overflow:hidden;
+  border: 10px solid #fff; box-shadow: var(--shadow-2);
+}
+.circle-media img{ width:100%; height:100%; object-fit:cover; }
+
+/* Separadores decorativos opcionales (pinceles) */
+.separator{ display:block; width:100%; max-width:var(--container); margin:1rem auto; }
+.deco-top{ transform: translateY(-8px); }
+.deco-bottom{ transform: translateY(-8px); }
+
+/* =======================================================
+   07) GRID DE PRODUCTOS / EMOCIONES
+   ======================================================= */
+.card-grid{
+  margin-top:1rem; display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem;
+}
+.card{
+  background:#fff; border:1px solid var(--cream-200);
+  border-radius: var(--radius-lg); overflow:hidden;
+  box-shadow: var(--shadow-1); display:flex; flex-direction:column;
+}
+.card-media img{ width:100%; height: 160px; object-fit:cover; }
+.card-body{ padding:.9rem; text-align:center; }
+.card-title{ margin:.2rem 0; font-weight:800; color: var(--choco-700); }
+.card-sub{ margin:0; color: var(--ink-500); font-size:.95rem; }
+.card-price{ margin:.35rem 0 .6rem; font-weight:800; color: var(--choco-700); }
+
+/* =======================================================
+   08) CTA TRANSICIÓN: ENDULZAMOS TUS MOMENTOS
+   ======================================================= */
+.sweet-moments{
+  display:grid; grid-template-columns: 1.1fr .9fr; align-items:center;
+  background: linear-gradient(90deg, #b6823c 0%, #a96c27 100%);
+  color:#fff; padding: 4rem 1rem; overflow:hidden;
+}
+.sweet-moments .sweet-text{ max-width:600px; margin-left:auto; padding-left:min(4vw,3rem); }
+.sweet-moments .sweet-title{ font-family:"Clicker Script",cursive; font-size: clamp(2.3rem, 6vw, 3.6rem); line-height:1.1; color:#fffdfb; text-shadow:0 4px 20px rgba(0,0,0,.25); margin-bottom:.75rem; }
+.sweet-moments .sweet-sub{ color:#f8ede2; margin-bottom:1.25rem; }
+.sweet-moments .sweet-image{ display:flex; justify-content:center; align-items:center; }
+.sweet-moments .sweet-image img{ width:min(480px, 90%); height:auto; transform: translateX(2rem); filter: drop-shadow(0 15px 25px rgba(0,0,0,.25)); }
+
+/* =======================================================
+   09) ¿QUÉ NOS DIFERENCIA?
+   ======================================================= */
+.diferencia .diferencia-grid{
+  display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; margin-top:1.25rem;
+}
+.diferencia .feature{
+  background:#fff; border:1px solid var(--cream-200); border-radius: var(--radius-lg);
+  padding:1.25rem; text-align:center; box-shadow: var(--shadow-1);
+}
+.diferencia .soft-card{ background:#fff7ef; border-color:#f2e5d6; }
+.diferencia .feature-icon{ font-size:2rem; margin-bottom:.35rem; }
+.diferencia .cta-text{ text-align:center; margin:2rem 0 .75rem; color:var(--ink-500); }
+
+/* =======================================================
+   10) OPINIONES / TESTIMONIO
+   ======================================================= */
+.testimonials .section-title{ font-family:"Clicker Script",cursive; font-size: clamp(1.8rem, 3.4vw, 2.4rem); color:#5b3b20; }
+.quote-card{
+  position:relative; margin:1.25rem auto 0; max-width:980px;
+  border:1px solid var(--cream-200); border-radius: var(--radius-lg);
+  background:#fffdf9; box-shadow: var(--shadow-1);
+  padding: clamp(1rem, 3vw, 1.6rem) clamp(1rem, 4vw, 2rem) 3.6rem;
+  overflow:hidden;
+}
+.quote-text{ color:#5c4b3f; text-align:center; line-height:1.8; font-size: clamp(.98rem, 1.8vw, 1.05rem); margin:0; }
+.quote-mark{ font-family: Georgia, "Times New Roman", serif; font-size:2.6rem; color:#caa57a; display:inline-block; transform: translateY(.25rem); margin:0 .35rem; }
+.quote-mark.close{ transform: translateY(.35rem) rotate(180deg); }
+.quote-author{ text-align:center; margin-top:1.25rem; }
+.author-name{ font-weight:800; color:#5b3b20; margin-top:.75rem; }
+.author-role{ color:var(--ink-500); font-size:.95rem; }
+.author-avatar{ width:70px; height:70px; object-fit:cover; border-radius:999px; display:block; margin:.75rem auto 0; border:4px solid #fff; box-shadow:0 8px 18px rgba(0,0,0,.12); }
+.quote-deco{ position:absolute; pointer-events:none; user-select:none; opacity:.95; }
+.quote-deco.top-right{ top:-10px; right:-8px; width:260px; max-width:40%; }
+.quote-deco.bottom-left{ bottom:-6px; left:-10px; width:260px; max-width:40%; }
+.quote-pill{ position:absolute; width:26px; height:40px; background:#f6c47b; border-radius:.6rem; box-shadow:0 6px 12px rgba(0,0,0,.08); }
+.quote-pill.pill-left{ left:-13px; top:46%; }
+.quote-pill.pill-right{ right:-13px; top:46%; }
+
+/* =======================================================
+   11) NEWSLETTER + FOOTER
+   ======================================================= */
+.newsletter{ background: var(--choco-700); color:#fff; padding:0; overflow:hidden; }
+.newsletter .newsletter-bg{
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,.55)),
+    url("../assets/img/coffee-beans-bg.jpg") center/cover no-repeat;
+  text-align:center; padding: 4rem 1rem 5rem;
+}
+.newsletter .newsletter-title{ font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight:800; color:#fffdf9; margin-bottom:.4rem; }
+.newsletter .newsletter-text{ color:#f2e9df; margin-bottom:1.5rem; }
+.newsletter-form{
+  display:flex; justify-content:center; max-width:580px; margin:0 auto;
+  background:#fff; border-radius:50px; overflow:hidden; box-shadow: var(--shadow-2);
+}
+.newsletter-form input{
+  flex:1; border:0; padding:.9rem 1.1rem; font-size:1rem; color: var(--ink-700); outline:none;
+}
+.newsletter-form button{
+  background: linear-gradient(180deg, var(--amber-400), var(--amber-600));
+  color:#2b1a12; border:0; padding:.9rem 1.6rem; font-weight:700; cursor:pointer;
+}
+
+.footer.coffee-footer{
+  background: linear-gradient(180deg, var(--choco-600) 0%, var(--choco-800) 100%);
+  padding: 2.2rem 1rem; text-align:center; color:#f4e6d8;
+}
+.footer .footer-brand{ font-family:"Clicker Script",cursive; font-size: clamp(1.8rem, 3vw, 2.2rem); color:#fffdfb; margin-bottom:.3rem; }
+.footer .footer-copy{ font-size:.95rem; color:#f4e6d8; margin-bottom:1rem; }
+.footer-socials{ display:flex; justify-content:center; gap:1.2rem; }
+.footer-socials a{ color:#fffdfb; font-size:1.25rem; transition: color .2s ease, transform .2s ease; }
+.footer-socials a:hover{ color: var(--amber-400); transform: translateY(-2px); }
+
+/* =======================================================
+   12) PEQUEÑAS UTILIDADES
+   ======================================================= */
+.en{ font-family: Georgia, "Times New Roman", serif; color:#5b3b20; font-weight:800; }
+.en-sub{ color:#827567; }
+.back-to-top{ text-decoration:none; border:1px solid #eee; padding:.4rem .6rem; border-radius:.6rem; color: var(--ink-500); background:#fff; }
+
+/* =======================================================
+   99) RESPONSIVE — MOBILE FIRST ADAPTATIONS
+   (Los estilos de escritorio están arriba; aquí sólo ajustes)
+   ======================================================= */
+
+/* >=1200px (opcional para pantallas grandes) */
+@media (min-width: 1200px){
+  .hero--home{ min-height: 92vh; }
+}
+
+/* <=1000px */
+@media (max-width: 1000px){
+  /* Split y grillas a 2 columnas */
+  .split .split-grid{ grid-template-columns: 1fr; }
+  .card-grid{ grid-template-columns: repeat(2, 1fr); }
+  .diferencia .diferencia-grid{ grid-template-columns: repeat(2, 1fr); }
+
+  /* Hero padding extra por topbar sticky */
+  .hero.hero--home{ padding-top: 6rem; }
+}
+
+/* <=900px (tablet) */
+@media (max-width: 900px){
+  /* Navbar: colapsa menú */
+  .menu{ display:none; }
+  .nav-toggle{ display:block; }
+  .menu.is-open{
+    display:flex; flex-direction:column; gap:.5rem;
+    position:absolute; top:64px; left:0; right:0; margin:0 auto;
+    width:min(92%, 720px); background:#fff; border:1px solid #eee; border-radius:1rem; padding:.75rem; box-shadow:var(--shadow-2); z-index:60;
+  }
+
+  /* CTA transición en columna */
+  .sweet-moments{ grid-template-columns: 1fr; text-align:center; padding: 3rem 1rem; }
+  .sweet-moments .sweet-text{ margin:0 auto 2rem; padding:0; }
+  .sweet-moments .sweet-image img{ transform:none; }
+}
+
+/* <=560px (móvil) */
+@media (max-width: 560px){
+  .card-grid, .diferencia .diferencia-grid{ grid-template-columns: 1fr; }
+  .quote-deco.top-right, .quote-deco.bottom-left{ width:180px; }
+  .quote-pill{ display:none; }
+  .newsletter-form{ flex-direction:column; border-radius:1rem; }
+  .newsletter-form input{ padding:1rem; border-bottom:1px solid #eee; }
+  .newsletter-form button{ width:100%; border-radius:0 0 1rem 1rem; }
+}
